@@ -6,7 +6,7 @@ pipeline {
         sh 'terraform version'
         sh 'terraform fmt -check -diff'
       }
-      )
+    }
       stage('Terraform Init') {
         steps {
           sh 'terraform init -backend=false -input=false'
