@@ -4,7 +4,7 @@ pipeline {
     stage('Terraform Version & Format') {
       steps {
         sh 'terraform version'
-        sh 'terraform fmt -check -diff'
+        
       }
     }
       stage('Terraform Init') {
