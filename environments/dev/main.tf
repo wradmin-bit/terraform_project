@@ -113,13 +113,13 @@ sku = "Standard"
 
 }
 
-resource "azurerm_lb "public_lb" {
+resource "azurerm_lb" "public_lb" {
     name = "lb-${var.environment}-public"
     location = var.location
     resource_group_name = var.resource_group_name
     sku = "Standard"
 
-    frontent_ip_configuration {
+    frontend_ip_configuration {
         name = "PublicFrontend"
         public_ip_address_id = azurerm_public_ip.lb_pip.id
     }
