@@ -8,7 +8,7 @@ terraform {
         }
     }
 provider "azurerm" {
-    feature {}
+    features {}
 }
 module "poc_network_compute" {
     source = "../../modules/poc_network_compute"
