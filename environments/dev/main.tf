@@ -9,6 +9,7 @@ terraform {
     }
 provider "azurerm" {
     features {}
+    resource_provider_registrations = "none"
 }
 module "poc_network_compute" {
     source = "../../modules/poc_network_compute"
