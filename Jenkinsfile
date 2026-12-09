@@ -27,18 +27,17 @@ environment {
           sh 'terraform validate'
         }
       }
-    }
-     stage('Terraform Plan') {
+      stage('Terraform Plan') {
        steps {
          dir('environment/dev') {
            sh 'terraform plan -no-color -input=false | tee tfplan.txt'
          }
        }   
     }
-}
 
 post {
   always {
     archiveArtifacts artifacts: 'environments/dev/tfplan.txt', allowEmptyArchive: true
   }
  }
+ }    
