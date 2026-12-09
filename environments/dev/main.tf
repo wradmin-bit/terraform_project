@@ -22,6 +22,6 @@ module "poc_network_compute" {
     vm_size = var.vm_size
     admin_username = var.admin_username
     admin_ssh_public_key = var.admin_ssh_public_key
-    storage_account_name = var.storage_account_name
+    storage_account_name  = var.storage_account_name
 }
 
