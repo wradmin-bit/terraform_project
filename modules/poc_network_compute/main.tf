@@ -62,7 +62,7 @@ resource "azurerm_network_security_group" "private_nsg" {
         protocol        = "*"
         source_port_range = "*"
         destination_port_range = "*"
-        source_address_prefix   = var.public_subnet_prefix
+        source_address_prefixes   = var.public_subnet_prefix
         destination_address_prefix  = "*"
         
     }
@@ -160,7 +160,7 @@ resource "azurerm_network_interface" "public_nic" {
     }
 }
 
-resource "azurerm_network_interface_backend_adddress_pool_association" "public_vm_lb_assoc" {
+resource "azurerm_network_interface_backend_address_pool_association" "public_vm_lb_assoc" {
     network_interface_id = azurerm_network_interface.public_nic.id
     ip_configuration_name = "internal"
     backend_address_pool_id = azurerm_lb_backend_address_pool.bepool.id
@@ -181,7 +181,7 @@ resource "azurerm_linux_virtual_machine" "public_vm" {
 
     os_disk {
         caching = "ReadWrite"
-        storage_account_type = "Standard"
+        storage_account_type = "Standard_LRS"
         
     }
     source_image_reference {
@@ -221,7 +221,7 @@ resource"azurerm_linux_virtual_machine" "private_vm" {
 
     os_disk {
         caching = "ReadWrite"
-        storage_account_type = "Standard"
+        storage_account_type = "Standard_LRS"
     }
 
     source_image_reference {
@@ -247,7 +247,7 @@ resource "azurerm_storage_account" "assets" {
 }
 
 resource "azurerm_storage_container" "assets_container" {
-    ame = "assets"
+    name = "assets"
     storage_account_id = azurerm_storage_account.assets.id
     container_access_type = "private"
 }
