@@ -38,6 +38,7 @@ environment {
 post {
   always {
     archiveArtifacts artifacts: 'environments/dev/tfplan.txt', allowEmptyArchive: true
-  }
- }
- }    
+     }
+   } 
+  } 
+}  
